@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Focus — Your Productivity Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">✦</div>
+      <span class="brand-name">Focus</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" onclick="showSection('notes',this)">
+        <span class="nav-icon">📝</span><span class="nav-label">Notes</span>
+      </button>
+      <button class="nav-btn" onclick="showSection('todo',this)">
+        <span class="nav-icon">🗂️</span><span class="nav-label">To-Do</span>
+      </button>
+      <button class="nav-btn" onclick="showSection('calendar',this)">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+      <button class="nav-btn" onclick="showSection('music',this)">
+        <span class="nav-icon">🎧</span><span class="nav-label">Lo-fi</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-avatar">A</div>
+      <div class="user-info">
+        <span class="user-name">Anjali</span>
+        <span class="user-status">● Online</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- NOTES -->
+    <section id="notes" class="section active">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Notes</h1>
+          <p class="section-sub">Capture your thoughts instantly</p>
+        </div>
+        <button class="primary-btn" id="create-note-btn"><span>+</span> New Note</button>
+      </div>
+      <div class="sticky-notes"></div>
+    </section>
+
+    <!-- TODO — Kanban -->
+    <section id="todo" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Task Board</h1>
+          <p class="section-sub">Drag cards between columns to update status</p>
+        </div>
+      </div>
+      <div class="kanban-board">
+        <!-- To Do -->
+        <div class="kanban-col" data-status="todo">
+          <div class="kanban-col-header">
+            <span class="kanban-badge badge-todo">To Do</span>
+            <span class="kanban-count" id="count-todo">0</span>
+          </div>
+          <div class="kanban-tasks" id="tasks-todo"></div>
+          <button class="kanban-add-btn" onclick="addKanbanTask('todo')">+ New task</button>
+        </div>
+        <!-- Doing -->
+        <div class="kanban-col" data-status="doing">
+          <div class="kanban-col-header">
+            <span class="kanban-badge badge-doing">Doing</span>
+            <span class="kanban-count" id="count-doing">0</span>
+          </div>
+          <div class="kanban-tasks" id="tasks-doing"></div>
+          <button class="kanban-add-btn" onclick="addKanbanTask('doing')">+ New task</button>
+        </div>
+        <!-- Done -->
+        <div class="kanban-col" data-status="done">
+          <div class="kanban-col-header">
+            <span class="kanban-badge badge-done">Done</span>
+            <span class="kanban-count" id="count-done">0</span>
+          </div>
+          <div class="kanban-tasks" id="tasks-done"></div>
+          <button class="kanban-add-btn" onclick="addKanbanTask('done')">+ New task</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Calendar</h1>
+          <p class="section-sub">Click + to add · drag tasks to reschedule · span multiple days</p>
+        </div>
+      </div>
+      <div class="calendar">
+        <div class="calendar-header">
+          <button class="cal-nav-btn" onclick="prevMonth()">&#8249;</button>
+          <h2 id="month-year"></h2>
+          <button class="cal-nav-btn" onclick="nextMonth()">&#8250;</button>
+        </div>
+        <div class="calendar-days">
+          <div>Sun</div><div>Mon</div><div>Tue</div>
+          <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section id="music" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Lo-fi Zone</h1>
+          <p class="section-sub">Pick a station and get in the flow</p>
+        </div>
+      </div>
+      <div class="music-layout">
+        <div class="music-player-wrap">
+          <div class="music-now-playing">
+            <div class="music-disc">🎵</div>
+            <div>
+              <div class="music-track-name" id="music-track-name">Lo-fi Hip Hop Radio</div>
+              <div class="music-track-sub" id="music-track-sub">Beats to study / relax to</div>
+            </div>
+          </div>
+          <iframe id="music-iframe"
+            src="https://www.youtube.com/embed/jfKfPfyJRdk"
+            title="Lo-fi music"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="music-playlist" id="music-playlist"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
